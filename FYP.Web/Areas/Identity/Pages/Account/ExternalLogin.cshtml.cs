@@ -17,6 +17,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
+using FYP.Models;
 
 namespace FYP.Web.Areas.Identity.Pages.Account
 {
@@ -84,6 +85,24 @@ namespace FYP.Web.Areas.Identity.Pages.Account
             [Required]
             [EmailAddress]
             public string Email { get; set; }
+
+
+
+
+
+
+
+            [Required]
+            public string Name { get; set; }
+
+            public string City { get; set; }
+
+            public string Province { get; set; }
+
+            public string PostalCode { get; set; }
+
+
+
         }
         
         public IActionResult OnGet() => RedirectToPage("./Login");
@@ -93,6 +112,15 @@ namespace FYP.Web.Areas.Identity.Pages.Account
             // Request a redirect to the external login provider.
             var redirectUrl = Url.Page("./ExternalLogin", pageHandler: "Callback", values: new { returnUrl });
             var properties = _signInManager.ConfigureExternalAuthenticationProperties(provider, redirectUrl);
+
+
+            // prompting google to for account selection when signin with google is clicked instead of directly logging in
+            if(provider == "Google")
+            {
+                properties.Items["prompt"] = "select_account";
+            }
+
+
             return new ChallengeResult(provider, properties);
         }
 
@@ -151,10 +179,17 @@ namespace FYP.Web.Areas.Identity.Pages.Account
 
             if (ModelState.IsValid)
             {
-                var user = CreateUser();
+                ApplicationUser user = CreateUser();
 
                 await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
                 await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
+
+                user.Name = Input.Name;
+                user.City = Input.City;
+                user.Province = Input.Province;
+                user.PostalCode = Input.PostalCode;
+
+
 
                 var result = await _userManager.CreateAsync(user);
                 if (result.Succeeded)
@@ -197,11 +232,11 @@ namespace FYP.Web.Areas.Identity.Pages.Account
             return Page();
         }
 
-        private IdentityUser CreateUser()
+        private ApplicationUser CreateUser()
         {
             try
             {
-                return Activator.CreateInstance<IdentityUser>();
+                return Activator.CreateInstance<ApplicationUser>();
             }
             catch
             {

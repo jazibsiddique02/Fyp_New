@@ -1,0 +1,174 @@
+﻿@model CampaignCategoryVM
+
+
+@if (Model.Campaign.Id == 0)
+{
+    ViewData["Title"] = "Create Campaign";
+
+}
+else
+{
+    ViewData["Title"] = "Edit Campaign";
+}
+
+
+
+
+
+
+
+
+
+
+
+
+<div class=" container card shadow border-0 my-4">
+    <div class="card-header bg-secondary bg-gradient mt-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">@(Model.Campaign.Id != 0 ? "Update" : "Create") Campaign</h2>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-4 mb-lg-4">
+        <form method="post" class="border row border-1" enctype="multipart/form-data">
+            <input asp-for="Campaign.Id" hidden />
+            <div class="p-3">
+
+                <div class="row">
+                    <div class="col-10">
+                        <div class="form-floating py-2 col-12">
+                            <label asp-for="Campaign.Title" class="ms-2"></label>
+                            <input asp-for="Campaign.Title" class="form-control border-0 shadow my-2" />
+                            <span asp-validation-for="Campaign.Title" class="text-danger"></span>
+                        </div>
+                        <div class="py-2 col-12">
+                            <label asp-for="Campaign.Description" class="ms-2 text-muted"></label>
+                            <textarea asp-for="Campaign.Description" class="form-control border-0 shadow my-2"></textarea>
+                        </div>
+                        <div class="form-floating py-2 col-12">
+                            <label asp-for="Campaign.ExpirationDate" class="ms-2"></label>
+                            <input asp-for="Campaign.ExpirationDate" value="@DateTime.UtcNow.ToString("yyyy-MM-dd")"
+                                   type="date" class="form-control border-0 shadow my-2" />
+                            <span asp-validation-for="Campaign.ExpirationDate" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating py-2 col-12">
+                            <label asp-for="Campaign.ContributionAmount" class="ms-2"></label>
+                            <input asp-for="Campaign.ContributionAmount" class="form-control border-0 shadow my-2" />
+                            <span asp-validation-for="Campaign.ContributionAmount" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating py-2 col-12">
+                            <label asp-for="Campaign.TargetAmount" class="ms-2"></label>
+                            <input asp-for="Campaign.TargetAmount" class="form-control border-0 shadow my-2" />
+                            <span asp-validation-for="Campaign.TargetAmount" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating py-2 col-12">
+                            <label asp-for="Campaign.RaisedAmount" class="ms-2"></label>
+                            <input asp-for="Campaign.RaisedAmount" class="form-control border-0 shadow my-2" />
+                            <span asp-validation-for="Campaign.RaisedAmount" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating py-2 col-12">
+                            <label asp-for="Campaign.CategoryId" class="ms-2"></label>
+                            <select asp-for="Campaign.CategoryId" asp-items="@Model.CategoryList" class="form-control border-0 shadow my-2">
+                                <option disabled selected>--Select Category--</option>
+                            </select>
+                            <span asp-validation-for="Campaign.CategoryId" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating py-2 col-12">
+                            <label asp-for="Campaign.CampaignImages" class="ms-2"></label>
+                            <input type="file" name="files" class="form-control border-0 shadow my-2" multiple />
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-6 col-md-3">
+                                @if (Model.Campaign.Id != 0)
+                                {
+                                    <button type="submit" class="btn btn-primary form-control">Update</button>
+                                }
+                                else
+                                {
+                                    <button type="submit" class="btn btn-primary form-control">Create</button>
+                                }
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <a asp-controller="Campaigns" asp-action="Index" class=" me-3 btn form-control border border-1 btn-outline-primary">Back To List</a>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-2">
+                        @if (Model.Campaign.Id != 0)
+                        {
+
+                            @foreach (var image in Model.Campaign.CampaignImages)
+                            {
+                                <div class="border-bottom p-1 m-2 text-center">
+                                    <img src="@image.ImageUrl" width="100%" alt="Product Image"
+                                         style="border-radius:5px; border:1px solid #bbb9b9;" />
+                                    <a asp-controller="Campaigns" asp-action="DeleteImage" asp-route-imageId="@image.Id" class="btn btn-danger my-2">
+                                        <i class="bi bi-trash-fill"></i> Delete
+                                    </a>
+                                </div>
+                            }
+                        }
+
+
+                    </div>
+                </div>
+
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@section Scripts {
+    <script>
+        tinymce.init({
+          selector: 'textarea',
+          plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
+          toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
+        });
+    </script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+
+

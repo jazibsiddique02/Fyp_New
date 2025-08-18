@@ -14,33 +14,60 @@ namespace FYP.DataAccess.Repository
     {
 
         private readonly ApplicationDbContext _db;
-        internal DbSet<T> dbSet;
+        internal DbSet<T> _dbSet;
         public Repository(ApplicationDbContext db)
         {
             _db = db;
-           // dbSet = _db.Set<T>();
+
+            this._dbSet = _db.Set<T>();
         }
 
 
         public void Add(T obj)
         {
-            throw new NotImplementedException();
+            _dbSet.Add(obj);
         }
 
-        public T Get(Expression<Func<T, bool>>? filter = null, string? includeProperties = null)
+        public T Get(Expression<Func<T, bool>> filter, string? includeProperties = null)
         {
-            throw new NotImplementedException();
+            IQueryable<T> query = _dbSet;
+
+            query = query.Where(filter);
+
+            if (!string.IsNullOrEmpty(includeProperties))
+            {
+                foreach(var includeProperty in includeProperties.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries)){
+                    query = query.Include(includeProperty);
+                }
+            }
+
+            return query.FirstOrDefault();
+
         }
 
 
         public IEnumerable<T> GetAll(Expression<Func<T, bool>>? filter = null, string? includeProperties = null)
         {
-            throw new NotImplementedException();
+            IQueryable<T> query = _dbSet;
+            if(filter != null)
+            {
+                query = query.Where(filter);
+            }
+
+            if (!string.IsNullOrEmpty(includeProperties))
+            {
+                foreach(var includeProperty in includeProperties.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    query = query.Include(includeProperty);
+                }
+            }
+
+            return query.ToList();
         }
 
         public void Remove(T obj)
         {
-            throw new NotImplementedException();
+            _dbSet.Remove(obj);
         }
     }
 }

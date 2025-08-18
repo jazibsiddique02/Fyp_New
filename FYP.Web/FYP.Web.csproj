@@ -7,8 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.3.1" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.18" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="8.0.19" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.11" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.7" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.7">
@@ -28,6 +27,11 @@
     <ProjectReference Include="..\FYP.DataAccess\FYP.DataAccess.csproj" />
     <ProjectReference Include="..\FYP.Models\FYP.Models.csproj" />
     <ProjectReference Include="..\StaticDetails\FYP.Utility.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\CarouselImages\" />
+    <Folder Include="wwwroot\images\campaign\" />
   </ItemGroup>
 
 </Project>

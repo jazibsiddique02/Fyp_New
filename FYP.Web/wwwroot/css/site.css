@@ -1,22 +1,948 @@
 html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
-body {
-  margin-bottom: 60px;
+
+
+
+html, body {
+    color: black;
 }
+
+
+footer {
+    color: white;
+}
+
+
+
+
+
+
+
+
+a.navbar-brand {
+    white-space: normal;
+    text-align: center;
+    word-break: break-all;
+}
+
+a {
+    color: #0077cc;
+}
+
+nav a {
+    color: white;
+}
+
+/*.btn-primary {
+    color: #fff;
+    background-color: #1b6ec2;
+    border-color: #1861ac;
+}*/
+
+
+
+.border-top {
+    border-top: 1px solid #e5e5e5;
+}
+
+.border-bottom {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow {
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy {
+    font-size: 1rem;
+    line-height: inherit;
+}
+
+.footer {
+    background-color: #002B28;
+    padding: 40px 0;
+}
+
+.red-btn-auth {
+    background-color: #E53935;
+    color: white;
+    padding: 3px 12px;
+    border-radius: 11px;
+}
+
+    .red-btn-auth:hover {
+        background-color: #7c0101;
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+
+
+
+
+
+
+
+
+
+/*Carousel Section*/
+
+
+
+.carousel-caption {
+    z-index: 1;
+    top: 120px;
+}
+
+.gradient-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0));
+    pointer-events: none;
+    /* Allows clicks to pass through */
+}
+
+.carousel-indicators {
+    bottom: 180px;
+    gap: 1%;
+}
+
+
+    .carousel-indicators img {
+        width: 300px;
+        display: block;
+        height: 150px;
+        border-radius: 5px;
+    }
+
+
+    .carousel-indicators button {
+        width: max-content !important;
+        border-radius: 100%;
+    }
+
+        .carousel-indicators button.active img {
+            border: 2px solid red;
+        }
+
+    .carousel-indicators [data-bs-target] {
+        opacity: 1;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*Campaign Cards*/
+
+/* Custom styles */
+.campaign-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    height: 100%;
+}
+
+    .campaign-card img {
+        width: 100%;
+        border-radius: 8px;
+        height: 360px;
+        object-fit: cover;
+    }
+
+    .campaign-card h5 {
+        font-size: 16px;
+        margin-top: 10px;
+        font-weight: 600;
+    }
+
+    .campaign-card p {
+        margin: 5px 0;
+        font-size: 14px;
+    }
+
+.progress {
+    height: 4px;
+}
+
+
+.progress-bar {
+    background-color: #28a745;
+}
+
+.btn-red-outline {
+    border: 1px solid red;
+    color: red;
+    font-weight: 600;
+}
+
+    .btn-red-outline:hover {
+        background-color: red;
+        color: white;
+    }
+
+.card-size {
+    width: 403px;
+    height: 630px;
+}
+
+.funded-percentage-font {
+    font-size: 11px;
+}
+
+.see-all-campaigns-btn {
+    border-radius: 9px;
+}
+
+    .see-all-campaigns-btn:hover {
+        color: red;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*Blogs Section*/
+
+
+.blogs-body {
+    background-color: #013328; /* Dark Green Background */
+    color: white; /* Text Color */
+}
+
+.blog-section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.blog-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.blog-card p {
+    margin: 15px 0;
+}
+
+.btn-explore {
+    color: white;
+    border: 2px solid #ff4d4d;
+    border-radius: 5px;
+    padding: 7px 20px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+    .btn-explore:hover {
+        background-color: #ff4d4d;
+        color: white;
+    }
+
+.explore-blog-btn {
+    text-align: center;
+    margin-top: 30px;
+}
+
+    .explore-blog-btn .btn {
+        background-color: #ff4d4d;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 10px 20px;
+    }
+
+        .explore-blog-btn .btn:hover {
+            background-color: #e63946;
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*Newsletter Section*/
+.newsletter {
+    background-color: #f5f5f5;
+    padding: 100px 0px;
+}
+
+.icon {
+    position: absolute;
+    min-width: 40px;
+    padding: 12px;
+}
+
+
+.form {
+    max-width: 480px;
+}
+
+
+
+
+
+
+
+.newsletter-font {
+    font-size: 13px;
+}
+
+::placeholder {
+    color: gray; /* Change this to your desired color */
+    opacity: 1; /* Ensure full visibility */
+    font-size: 13px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*Individual Campaign*/
+
+
+.img-fluid-individual-campaign {
+    width: 80%;
+    height: 500px;
+    border-radius: 8px;
+}
+
+.funding-details {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+}
+
+
+.progress {
+    height: 8px;
+}
+
+
+.progress-bar {
+    background-color: #28a745;
+}
+
+.backers-info {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.2rem;
+}
+
+.carousel-card-reward {
+    border: 0.5px solid #c4c0c0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    cursor: pointer;
+    height: 280px;
+}
+
+    .carousel-card-reward:hover {
+        background-color: #edebeb;
+    }
+
+.card-text {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.carousel-inner-reward {
+    width: 80%;
+    margin: auto;
+}
+
+.modal-content {
+    max-height: 600px;
+}
+
+.modal-desc {
+    font-size: 12px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+#rewardCarousel .carousel-control-prev-icon,
+#rewardCarousel .carousel-control-next-icon {
+    background-color: gray;
+    border-radius: 50%;
+    padding: 10px;
+    margin-top: 200px;
+}
+
+/*.carousel-indicators button {
+    background-color: #0c4b33;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}*/
+
+
+
+
+#carouselExampleCaptions .carousel-control-prev-icon,
+#carouselExampleCaptions .carousel-control-next-icon {
+    background-color: gray;
+    border-radius: 50%;
+    padding: 10px;
+}
+
+
+.heading-margin {
+    margin: 40px 0px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*comment section*/
+
+.comments-section {
+    max-width: 1000px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Scrollable Comments Box */
+.comments-container {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.comment {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+    .comment img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+    }
+
+.comment-content {
+    flex: 1;
+}
+
+    .comment-content strong {
+        font-size: 14px;
+    }
+
+    .comment-content p {
+        margin: 5px 0;
+    }
+
+.comment small {
+    color: gray;
+    font-size: 12px;
+}
+
+/* Chat Input */
+.chat-input {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: #e1e2e2;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+    .chat-input img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        margin-right: 10px;
+    }
+
+    .chat-input textarea {
+        flex: 1;
+        border: none;
+        padding: 10px;
+        border-radius: 20px;
+        resize: none;
+        height: 45px;
+        outline: none;
+        background: #fff;
+    }
+
+.send-btn {
+    border: none;
+    background: #dc3545;
+    color: #fff;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    .send-btn:hover {
+        background: #c82333;
+    }
+
+
+
+.comment-name-time {
+    display: flex;
+    justify-content: space-between
+}
+
+
+
+
+
+
+
+
+
+
+/*Login page*/
+
+.login-container {
+    max-width: 60%;
+    margin: auto;
+}
+
+.login-card-container {
+    margin-top: 70px;
+}
+
+.login-border {
+    border-color: #d9d9d9 !important;
+}
+
+.login-shadow-sm {
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+
+
+/* Center align the text */
+.login-container h1 {
+    text-align: center;
+}
+
+.login-container p {
+    text-align: center;
+}
+
+
+
+
+
+.login-container a {
+    color: black;
+}
+
+
+.sign-in-with-google {
+    margin-left: 13%;
+    background-color: #3b3b3b14;
+    border: none;
+    font-weight: 600;
+}
+
+
+
+    .sign-in-with-google:hover {
+        background-color: #c4c4c4;
+        transition: all 0.3s ease;
+    }
+
+
+.forget-password {
+    color: blue;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*Register*/
+
+.register-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.sign-in-with-google {
+    background-color: #3b3b3b14;
+    border: none;
+    font-weight: 600;
+}
+
+/*.form-control {
+    background-color: #3b3b3b14;
+    border: none;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+    .form-control::placeholder {
+        color: rgb(64 66 67 / 47%);
+    }
+*/
+
+/*.form-check-input {
+    background-color: #3b3b3b14;
+}*/
+
+
+a {
+    color: black;
+}
+
+
+
+
+
+
+
+#registerForm input {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+
+#registerForm select {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*Payment */
+
+.container-custom {
+    max-width: 1000px;
+    min-height: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.payment-details input {
+    margin-bottom: 15px;
+}
+
+.summary-box {
+    background-color: #F0F0F0;
+    padding: 40px 40px;
+    border-radius: 10px;
+    margin-bottom: 0px;
+}
+
+
+
+.btn-submit {
+    background-color: rgb(114 114 114);
+    color: white;
+    font-weight: bold;
+    width: 100%;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*Payment Success*/
+
+._failed {
+    border-bottom: solid 4px red !important;
+}
+
+    ._failed i {
+        color: red !important;
+    }
+
+._success {
+    box-shadow: 0 15px 25px #00000019;
+    padding: 45px;
+    width: 100%;
+    text-align: center;
+    margin: 40px auto;
+    border-bottom: solid 4px #28a745;
+}
+
+    ._success i {
+        font-size: 55px;
+        color: #28a745;
+    }
+
+    ._success h2 {
+        margin-bottom: 12px;
+        font-size: 40px;
+        font-weight: 500;
+        line-height: 1.2;
+        margin-top: 10px;
+    }
+
+    ._success p {
+        margin-bottom: 0px;
+        font-size: 18px;
+        color: #495057;
+        font-weight: 500;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*Payment Failure*/
+
+._failure {
+    box-shadow: 0 15px 25px #00000019;
+    padding: 45px;
+    width: 100%;
+    text-align: center;
+    margin: 40px auto;
+    border-bottom: solid 4px #28a745;
+}
+
+    ._failure i {
+        font-size: 55px;
+        color: #28a745;
+    }
+
+    ._failure h2 {
+        margin-bottom: 12px;
+        font-size: 40px;
+        font-weight: 500;
+        line-height: 1.2;
+        margin-top: 10px;
+    }
+
+    ._failure p {
+        margin-bottom: 0px;
+        font-size: 18px;
+        color: #495057;
+        font-weight: 500;
+    }

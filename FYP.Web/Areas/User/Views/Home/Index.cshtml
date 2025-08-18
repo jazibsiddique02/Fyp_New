@@ -2,7 +2,257 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@* Carousel *@
+
+<div class="carousel slide " id="carousel-demo" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-caption">
+            <h1 class="display-5 fw-bold">Connecting Innovators and <br />Supporters for a Better Tomorrow.</h1>
+            <form asp-area="Admin" asp-controller="Campaigns" asp-action="GetAllCampaignCards" method="get">
+                <button class="btn red-btn-auth m-3 px-4 py-2" style="border-radius:9px;">See All Campaigns</button>
+            </form>
+        </div>
+        <div class="carousel-item active" data-bs-interval="3000">
+            <img src="~/CarouselImages/4.jpg" height="700px" alt="Alternate Text" class=" w-100" />
+            <div class="gradient-overlay"></div>
+
+        </div>
+        <div class="carousel-item" data-bs-interval="3000">
+            <img src="~/CarouselImages/8.jpg" height="700px" alt="Alternate Text" class="w-100" />
+            <div class="gradient-overlay"></div>
+        </div>
+        <div class="carousel-item" data-bs-interval="3000">
+            <img src="~/CarouselImages/12.jpg" height="700px" alt="Alternate Text" class="w-100" />
+            <div class="gradient-overlay"></div>
+        </div>
+        <div class="carousel-item" data-bs-interval="3000">
+            <img src="~/CarouselImages/7.jpg" height="700px" alt="Alternate Text" class="w-100" />
+            <div class="gradient-overlay"></div>
+        </div>
+
+    </div>
+
+
+
+    <button hidden class="carousel-control-prev" type="button" data-bs-target="#carousel-demo"
+            data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button hidden class="carousel-control-next" type="button" data-bs-target="#carousel-demo"
+            data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+
+    <div class="carousel-indicators">
+
+        <button type="button" class="active" data-bs-target="#carousel-demo" data-bs-slide-to="0">
+            <img src="~/CarouselImages/4.jpg" />
+        </button>
+        <button type="button" data-bs-target="#carousel-demo" data-bs-slide-to="1">
+            <img src="~/CarouselImages/8.jpg" />
+        </button>
+        <button type="button" data-bs-target="#carousel-demo" data-bs-slide-to="2">
+            <img src="~/CarouselImages/12.jpg" />
+        </button>
+        <button type="button" data-bs-target="#carousel-demo" data-bs-slide-to="3">
+            <img src="~/CarouselImages/7.jpg" />
+        </button>
+
+    </div>
+
+
 </div>
+
+
+
+
+
+
+
+
+
+@*Campaign Cards*@
+
+
+<div class="container my-5 py-5">
+    <!-- Heading -->
+    <h2 class="text-center mb-4">Explore Inspiring Campaign Or Start Your <br />Own Journey!</h2>
+
+    <!-- Campaign Cards -->
+    <div class="row gy-4 d-flex justify-content-center gap-0">
+        <!-- Card 1 -->
+        <div class="card-size">
+            <div class="campaign-card">
+                <img src="~/CarouselImages/12.jpg" alt="Campaign Image">
+                <h5>Ultra CYBERFROG: Warts and all oversized Hardcover</h5>
+                <p>Starting At</p>
+                <h4>$300</h4>
+                <div class="progress mt-2 mb-2">
+                    <div class="progress-bar" role="progressbar" style="width: 62%;" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                <div class="funded-percentage-font">62% funded</div>
+                <p>$52,670 raised</p>
+                <button class="btn btn-outline-success w-100">View Campaign</button>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="card-size">
+            <div class="campaign-card">
+                <img src="~/CarouselImages/12.jpg" alt="Alternate Text" />
+                <h5>Ultra CYBERFROG: Warts and all oversized Hardcover</h5>
+                <p>Starting At</p>
+                <h4>$300</h4>
+                <div class="progress mt-2 mb-2">
+                    <div class="progress-bar" role="progressbar" style="width: 100%;" aria-valuenow="98" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                <div class="funded-percentage-font">98% funded</div>
+                <p>$94,377 raised</p>
+                <button class="btn btn-outline-success w-100">View Campaign</button>
+            </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="card-size">
+            <div class="campaign-card">
+                <img src="~/CarouselImages/12.jpg" alt="Alternate Text" />
+                <h5>Ultra CYBERFROG: Warts and all oversized Hardcover</h5>
+                <p>Starting At</p>
+                <h4>$300</h4>
+                <div class="progress mt-2 mb-2">
+                    <div class="progress-bar" role="progressbar" style="width: 48%;" aria-valuenow="48" aria-valuemin="0" aria-valuemax="100"></div>
+
+                </div>
+                <div class="funded-percentage-font">48% funded</div>
+                <p>$52,762 raised</p>
+                <button class="btn btn-outline-success w-100">View Campaign</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="d-flex justify-content-between mt-4">
+        <a asp-area="Admin" asp-controller="Campaigns" asp-action="GetAllCampaignCards" class="btn btn-explore" style="border-radius:9px;">See All Campaigns</a>
+        <a asp-area="Admin" asp-controller="Campaigns" asp-action="Upsert" class="btn btn-outline-light border-3 px-4 login-div" style="border-radius:9px;">Start A Campaign</a>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+@*Blogs Section*@
+
+
+<section class="blogs blogs-body py-5">
+    <!-- Blog Heading -->
+    <div class="container blog-section ">
+
+        <h2>Latest from our Blog</h2>
+
+        <!-- First Row -->
+        <div class="row mb-5 align-items-center">
+            <div class="col-md-4">
+                <img src="~/CarouselImages/12.jpg" alt="Blog Image" class="img-fluid rounded">
+            </div>
+            <div class="col-md-8">
+                <p>Ultra CYBERFROG: Warts and all oversized Hardcover</p>
+                <a href="#" class="btn-explore">Explore now</a>
+            </div>
+        </div>
+
+        <div>
+
+            <!-- Divider -->
+            <hr style="border-color: rgba(255, 255, 255, 0.2);">
+
+            <!-- Second Row -->
+            <div class="row text-center">
+                <!-- Blog Card 1 -->
+                <div class="col-md-4 mb-4">
+                    <div class="blog-card">
+                        <img src="~/CarouselImages/11.jpg" alt="Blog 1">
+                        <p class="mt-2">Lorem ipsum dolor sit amet consectetur.</p>
+                        <a href="#" class="btn-explore">Explore guide</a>
+                    </div>
+                </div>
+
+                <!-- Blog Card 2 -->
+                <div class="col-md-4 mb-4">
+                    <div class="blog-card">
+                        <img src="~/CarouselImages/10.jpg" alt="Blog 2">
+                        <p class="mt-2">Lorem ipsum dolor sit amet consectetur.</p>
+                        <a href="#" class="btn-explore">Explore guide</a>
+                    </div>
+                </div>
+
+                <!-- Blog Card 3 -->
+                <div class="col-md-4 mb-4">
+                    <div class="blog-card">
+                        <img src="~/CarouselImages/9.jpg" alt="Blog 3">
+                        <p class="mt-2">Lorem ipsum dolor sit amet consectetur.</p>
+                        <a href="#" class="btn-explore">Explore guide</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explore Our Blog Button -->
+        <div class="d-flex justify-content-center">
+            <a href="#" class="btn text-center red-btn-auth" style="border-radius:9px;margin-top:30px;padding:8px 15px;">Explore Our Blog</a>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@*NewsLetter SignUp*@
+
+<div class="newsletter text-center">
+    <h2 class="mb-3">Sign Up For Our Newsletter</h2>
+    <p class="mb-4 text-muted newsletter-font">Exclusively weekly updates with new products, and special offers</p>
+    <div class="d-flex justify-content-center">
+        <div class="d-flex p-2 w-25" style="">
+            <span class="border-white bg-white d-inline-flex align-items-center justify-content-center px-2" style="height: 40px;">
+                <i class="fas fa-envelope text-muted"></i>
+            </span>
+
+            <input type="email" class="form form-control border-0" placeholder="Enter your email address" aria-label="Email Address">
+            <button class="btn red-btn-auth px-2 ms-3 w-50" type="button">Sign up</button>
+        </div>
+    </div>
+</div>
+
+
+

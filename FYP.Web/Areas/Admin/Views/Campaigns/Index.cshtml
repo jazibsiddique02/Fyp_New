@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Campaign>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="card shadow border-0 mt-4">
+    <div class="card-header bg-secondary bg-gradient mt-0 py-3">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white py-2">Campaign List</h2>
+            </div>
+        </div>
+    </div>
+    <div class="container card-body p-4">
+        <div class="row pb-3 my-2">
+
+            <div class="col-12 text-end">
+                <a asp-controller="Campaigns" asp-action="Upsert" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Create New Campaign</a>
+            </div>
+
+        </div>
+
+
+
+        <table id="tblData" class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Expiration Date</th>
+                    <th>Target Amount</th>
+                    <th>Raised Amount</th>
+                    <th>Category</th>
+
+                </tr>
+            </thead>
+
+
+
+        </table>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script src="~/js/campaign.js"></script>
+}

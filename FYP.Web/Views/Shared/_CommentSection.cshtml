@@ -1,0 +1,48 @@
+﻿@model Campaign
+
+
+
+<div class="comments-section">
+    <h5><i class="fa-solid fa-comments"></i> Discussion</h5>
+
+    <!-- Comments Box -->
+    <div id="comments-container" class="comments-container" data-campaign-id ="@Model.Id">
+        <p>Loading comments...</p>
+    </div>
+
+    @if (User.Identity.IsAuthenticated)
+    {
+
+        // Convert userName to MD5 hash for Gravatar
+        string userName = User.Identity.Name; // Assuming User.Identity.Name contains email
+        string gravatarHash = System.Security.Cryptography.MD5.HashData(System.Text.Encoding.UTF8.GetBytes(userName.ToLower()))
+        .Aggregate("", (s, b) => s + b.ToString("x2"));
+        string userGravatar = $"https://www.gravatar.com/avatar/{gravatarHash}?d=identicon";
+
+
+        <!-- Chat Input Box -->
+        <div class="chat-input">
+            <img src="@userGravatar" alt="User Avatar">
+            <textarea id="comment-text" class="form-control" placeholder="Start a discussion" style="background-color:#f1f4f4;"></textarea>
+            <button id="post-comment" class="send-btn">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+    }
+    else
+    {
+        <p class="text-center mt-4"><a href="/Identity/Account/Login" class="text-decoration-none px-3 py-3 red-btn-auth border-0">Log in to join Discussion.</a></p>
+    }
+</div>
+
+
+
+
+
+
+
+
+<script src="~/js/comment.js">
+
+</script>
+

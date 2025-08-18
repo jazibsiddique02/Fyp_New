@@ -20,3 +20,5 @@ obj/
 
 # Others
 *.log
+
+FYP.Web/appsettings.Development.json

@@ -1,0 +1,119 @@
+﻿@model PaymentVM
+
+
+
+
+@{
+    double total_amount = Model.Amount + 100; // Assuming a fixed BackMe Tip of Rs.5
+}
+
+
+
+
+<div class="container container-custom" style="background-color: #f9f9f9;font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+        <h5 class="fw-bold text-danger">Payment Page</h5>
+        <div class="d-flex justify-content-between">
+            <p class="w-50">You are contributing to <strong>@Model.Campaign.Title</strong></p>
+            <p class="text-muted">By <strong>@Model.User.Name</strong></p>
+
+        </div>
+        <div class="row">
+            <!-- Payment Details -->
+            <div class="col-md-7 d-flex justify-content-center align-items-center">
+                <div class="w-100 text-center">
+                    <h5 class="">Payment details</h5>
+                    <div class="payment-details mx-auto">
+                        @* <div class="row">
+                        <div class="col-md-6">
+                            <label class="p-1">Full Name</label>                           
+                            <input type="text" class="form-control" placeholder="Full Name">
+                        </div>
+                        <div class="col-md-6">
+                              <label class="p-1">Email Address</label>
+                    <input type="email" class="form-control" placeholder="johndoe@gmail.com">
+
+                        </div>
+
+                    </div>              
+ *@
+
+                        <div class="row">
+                            <div class="col-md-6 mx-auto">
+                                <label class="p-1">Your Contribution Amount</label>
+                                <div class="input-group mb-3 align-items-center">
+                                <input type="number" class="form-control" value="@Model.Amount" readonly style="height: 56px;margin-bottom: 0px; background-color: #F0F0F0;border: none;height: 56px;">
+                                    <span class="input-group-text bg-secondary text-white" style="height: 56px; border:none;">PKR</span>
+                                </div>
+                            </div>
+                            @*  <div class="col-md-6">
+                            <label class="p-1">Card Number</label>
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control" placeholder="1234 5678 9012 3456">
+                                <span class="input-group-text" style="height: 56px;background-color:#F0F0F0; border:none;">
+                                    <img src="https://img.icons8.com/color/48/mastercard-logo.png" alt="MasterCard" style="height: 24px;">
+                                </span>
+                            </div>
+                        </div> *@
+                        </div>
+
+
+
+                        @* <div class="row">
+
+
+                        <div class="col-md-4">
+                            <label class="p-1">Expiry Date</label>
+                            <input type="text" class="form-control" placeholder="MM/YYYY">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="p-1">CVV</label>
+                            <input type="text" class="form-control" placeholder="CVV">
+                        </div>
+                    </div> *@
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contribution Summary -->
+            <div class="col-md-5">
+                <div class="summary-box">
+                    <h5>Contribution Summary</h5>
+                    <div class="d-flex my-2 justify-content-between">
+                        <span>Your contribution amount</span>
+                        <span>@Model.Amount</span>
+                    </div>
+                    <div class="d-flex my-2 justify-content-between">
+                        <span>Subtotal</span>
+                        <span>@Model.Amount</span>
+                    </div>
+                    <div class="d-flex my-2 justify-content-between">
+                        <span>BackMe Tip</span>
+                        <span>Rs.100</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex my-2 justify-content-between fw-bold">
+                        <span>Total</span>
+                        <span>@total_amount</span>
+                    </div>
+                    <div class="form-check my-2 mt-3">
+                        <input class="form-check-input" type="checkbox" id="agreeCheck">
+                        <label class="form-check-label" for="agreeCheck">
+                            I agree with <a style="color:black;" href="#">Terms of Use</a> and <a style="color:black;" href="#">Privacy Policy</a>
+                        </label>
+                    </div>
+                </div>
+
+                <form id="payment-form" method="post" asp-action="CreateStripeSession" asp-controller="Payment">
+                    <input type="hidden" name="amount" value="@Model.Amount" />
+                    <input type="hidden" name="campaignId" value="@Model.Campaign.Id" />
+                    <input type="hidden" name="rewardId" value="@(Model.RewardId.HasValue? Model.RewardId.Value : 0)" />
+                <button type="submit" class="red-btn-auth border-0 py-2 mt-3 fw-bold w-100">
+                        SUBMIT PAYMENT
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    @* <script src="https://js.stripe.com/v3/"></script> *@
