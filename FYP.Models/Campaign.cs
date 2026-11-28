@@ -21,6 +21,8 @@ namespace FYP.Models
 
         public DateTime CreatedAt { get; set; }
 
+
+        [FutureDate(ErrorMessage = "Date must be some date in the future")]
         public DateOnly ExpirationDate { get; set; }
 
         [Required]

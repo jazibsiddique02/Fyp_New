@@ -50,30 +50,3 @@
 
 
 
-@* @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-    <script>
-        const selectElement = document.getElementById('roleSelect');
-
-
-        selectElement.addEventListener('change', function () {
-            const selectedValue = this.value;
-
-
-
-            if (selectedValue == "Company") {
-                document.getElementById('companySelect').style.display = 'block';
-
-            } else {
-                document.getElementById('companySelect').style.display = 'none';
-            }
-        });
-
-                // Optionally, trigger once on page load to set correct initial visibility
-        window.addEventListener('DOMContentLoaded', () => {
-            const initialValue = roleSelect.value;
-            companySelect.style.display = (initialValue === "Company") ? 'block' : 'none';
-        });
-
-    </script>
-} *@

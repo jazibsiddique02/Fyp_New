@@ -46,12 +46,24 @@ else
                             <label asp-for="Campaign.Description" class="ms-2 text-muted"></label>
                             <textarea asp-for="Campaign.Description" class="form-control border-0 shadow my-2"></textarea>
                         </div>
-                        <div class="form-floating py-2 col-12">
-                            <label asp-for="Campaign.ExpirationDate" class="ms-2"></label>
-                            <input asp-for="Campaign.ExpirationDate" value="@DateTime.UtcNow.ToString("yyyy-MM-dd")"
-                                   type="date" class="form-control border-0 shadow my-2" />
-                            <span asp-validation-for="Campaign.ExpirationDate" class="text-danger"></span>
-                        </div>
+                        @if (Model.Campaign.Id == 0)
+                        {
+                            <div class="form-floating py-2 col-12">
+                                <label asp-for="Campaign.ExpirationDate" class="ms-2"></label>
+                                <input asp-for="Campaign.ExpirationDate" value="@DateTime.UtcNow.ToString("yyyy-MM-dd")"
+                                       type="date" class="form-control border-0 shadow my-2" />
+                                <span asp-validation-for="Campaign.ExpirationDate" class="text-danger"></span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="form-floating py-2 col-12">
+                                <label asp-for="Campaign.ExpirationDate" class="ms-2"></label>
+                                <input asp-for="Campaign.ExpirationDate"
+                                       type="date" class="form-control border-0 shadow my-2" />
+                                <span asp-validation-for="Campaign.ExpirationDate" class="text-danger"></span>
+                            </div>
+                        }
                         <div class="form-floating py-2 col-12">
                             <label asp-for="Campaign.ContributionAmount" class="ms-2"></label>
                             <input asp-for="Campaign.ContributionAmount" class="form-control border-0 shadow my-2" />
@@ -74,9 +86,9 @@ else
                             </select>
                             <span asp-validation-for="Campaign.CategoryId" class="text-danger"></span>
                         </div>
-                        <div class="form-floating py-2 col-12">
+                        <div class="form-floating py-3 col-12">
                             <label asp-for="Campaign.CampaignImages" class="ms-2"></label>
-                            <input type="file" name="files" class="form-control border-0 shadow my-2" multiple />
+                            <input type="file" name="files" class="form-control border-0 shadow my-2" accept="image/*" multiple />
                         </div>
                         <div class="row mt-4">
                             <div class="col-6 col-md-3">

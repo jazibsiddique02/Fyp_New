@@ -16,8 +16,12 @@ namespace FYP.Models
         [Required]
         public string Title { get; set; }
 
+        [Required]
         public string Description { get; set; }
 
+
+        [Required]
+        [Range(1, 100000000, ErrorMessage = "Reward amount must be greater than 0")]
         public double RewardAmount { get; set; }
 
         public int CampaignId { get; set; }

@@ -68,7 +68,7 @@ namespace FYP.Web.Areas.Admin.Controllers
                 _unitOfWork.Rewards.Add(reward);
                 _unitOfWork.Save();
                 TempData["success"] = "Reward created successfully";
-
+                return RedirectToAction("Create", new { campaignId = reward.CampaignId });
             }
             return View();
         }

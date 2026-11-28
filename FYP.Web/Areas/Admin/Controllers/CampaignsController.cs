@@ -26,7 +26,7 @@ namespace FYP.Web.Areas.Admin.Controllers
         private readonly IWebHostEnvironment _webHostEnvironment;
         private readonly UserManager<IdentityUser> _userManager;
 
-        public CampaignsController(IUnitOfWork unitOfWork, IWebHostEnvironment webHostEnvironment,UserManager<IdentityUser> userManager)
+        public CampaignsController(IUnitOfWork unitOfWork, IWebHostEnvironment webHostEnvironment, UserManager<IdentityUser> userManager)
         {
             _unitOfWork = unitOfWork;
             _webHostEnvironment = webHostEnvironment;
@@ -40,7 +40,7 @@ namespace FYP.Web.Areas.Admin.Controllers
             return View(campaigns);
         }
 
-       // GET: Admin/Campaigns/Details/5
+        // GET: Admin/Campaigns/Details/5
         public IActionResult Details(int? id)
         {
             if (id == null)
@@ -56,7 +56,7 @@ namespace FYP.Web.Areas.Admin.Controllers
 
             campaignRewardVM.Campaign.CampaignImages = _unitOfWork.CampaignImage.GetAll(x => x.CampaignId == campaignRewardVM.Campaign.Id).ToList();
 
-          
+
 
             return View(campaignRewardVM);
         }
@@ -174,7 +174,7 @@ namespace FYP.Web.Areas.Admin.Controllers
                 TempData["success"] = "Campaign created/updated successfully";
 
 
-                return RedirectToAction("Create","Rewards", new {campaignId = campaignCategoryVM.Campaign.Id});
+                return RedirectToAction("Create", "Rewards", new { campaignId = campaignCategoryVM.Campaign.Id });
 
             }
             else
@@ -261,20 +261,33 @@ namespace FYP.Web.Areas.Admin.Controllers
 
         public IActionResult GetAllCampaignCards()
         {
-            IEnumerable<Campaign> campaigns = _unitOfWork.Campaign.GetAll(x => x.RaisedAmount < x.TargetAmount && x.ExpirationDate > DateOnly.FromDateTime(DateTime.Now.Date),includeProperties: "Category");
+            IEnumerable<Campaign> campaigns = _unitOfWork.Campaign.GetAll(x => x.RaisedAmount < x.TargetAmount && x.ExpirationDate > DateOnly.FromDateTime(DateTime.Now.Date), includeProperties: "Category");
 
-            foreach(var campaign in campaigns)
+            foreach (var campaign in campaigns)
             {
                 campaign.CampaignImages = _unitOfWork.CampaignImage.GetAll(x => x.CampaignId == campaign.Id).ToList();
             }
-            return View("AllCampaignsCardsDisplay",campaigns);
+            return View("AllCampaignsCardsDisplay", campaigns);
         }
 
 
 
-        public IActionResult SearchBar(string searchString)
+        public IActionResult Search(string searchString)
         {
-            IEnumerable<Campaign> campaigns = _unitOfWork.Campaign.GetAll(includeProperties: "Category");
+            IEnumerable<Campaign> campaigns;
+            if (User != null)
+            {
+                string userId = _userManager.GetUserId(User);
+
+                campaigns = _unitOfWork.Campaign.GetAll(x => x.RaisedAmount < x.TargetAmount && x.ExpirationDate > DateOnly.FromDateTime(DateTime.Now.Date) && x.UserId != userId, includeProperties: "Category");
+            }
+
+            else
+            {
+                campaigns = _unitOfWork.Campaign.GetAll(x => x.RaisedAmount < x.TargetAmount && x.ExpirationDate > DateOnly.FromDateTime(DateTime.Now.Date), includeProperties: "Category");
+            }
+
+
             if (!string.IsNullOrEmpty(searchString))
             {
                 campaigns = campaigns.Where(c => c.Title.ToLower().Contains(searchString.ToLower(), StringComparison.OrdinalIgnoreCase));
@@ -284,7 +297,9 @@ namespace FYP.Web.Areas.Admin.Controllers
             {
                 campaign.CampaignImages = _unitOfWork.CampaignImage.GetAll(x => x.CampaignId == campaign.Id).ToList();
             }
-            return View("AllCampaignsCardsDisplay", campaigns);
+            //return View("AllCampaignsCardsDisplay", campaigns);
+
+            return PartialView("_CampaignListPartial", campaigns);
 
         }
 
@@ -319,19 +334,79 @@ namespace FYP.Web.Areas.Admin.Controllers
 
 
         #region APICALLS
-
+        // All campaigns in Admin Dashboard
         [HttpGet]
         public IActionResult GetAllCampaigns()
         {
             IEnumerable<Campaign> campaigns = _unitOfWork.Campaign.GetAll(includeProperties: "Category");
-            
-            foreach(Campaign campaign in campaigns)
+
+            foreach (Campaign campaign in campaigns)
             {
-                campaign.CampaignImages = _unitOfWork.CampaignImage.GetAll(x=>x.CampaignId == campaign.Id).ToList();
+                campaign.CampaignImages = _unitOfWork.CampaignImage.GetAll(x => x.CampaignId == campaign.Id).ToList();
             }
 
             return Json(new { data = campaigns });
         }
+
+
+
+
+
+
+        // All Campaign Cards for Display Page
+
+        public IActionResult AllCampaigns()
+        {
+            IEnumerable<Campaign> campaigns;
+            if (User != null)
+            {
+                string userId = _userManager.GetUserId(User);
+
+                campaigns = _unitOfWork.Campaign.GetAll(x => x.RaisedAmount < x.TargetAmount && x.ExpirationDate > DateOnly.FromDateTime(DateTime.Now.Date)&& x.UserId != userId, includeProperties: "Category");
+            }
+
+            else
+            {
+                campaigns = _unitOfWork.Campaign.GetAll(x => x.RaisedAmount < x.TargetAmount && x.ExpirationDate > DateOnly.FromDateTime(DateTime.Now.Date), includeProperties: "Category");
+            }
+
+            foreach (Campaign campaign in campaigns)
+            {
+                campaign.CampaignImages = _unitOfWork.CampaignImage.GetAll(x => x.CampaignId == campaign.Id).ToList();
+            }
+
+            return PartialView("_CampaignListPartial", campaigns);
+        }
+
+
+
+        [Authorize]
+        public IActionResult YourCampaigns()
+        {
+
+            string userId = _userManager.GetUserId(User);
+
+            if (userId == null)
+            {
+                return RedirectToPage("/Identity/Account/Login");
+            }
+
+            IEnumerable<Campaign> campaigns = _unitOfWork.Campaign.GetAll(x => x.RaisedAmount < x.TargetAmount && x.ExpirationDate > DateOnly.FromDateTime(DateTime.Now.Date) && x.UserId == userId, "Category");
+
+            foreach (Campaign campaign in campaigns)
+            {
+                campaign.CampaignImages = _unitOfWork.CampaignImage.GetAll(x => x.CampaignId == campaign.Id).ToList();
+            }
+
+            // Pass userId to partial view
+            ViewData["CurrentUserId"] = userId;
+
+            return PartialView("_CampaignListPartial", campaigns);
+
+        }
+
+
+
 
 
         [HttpDelete]

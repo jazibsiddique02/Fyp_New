@@ -302,10 +302,21 @@ button.accept-policy {
         color: white;
     }
 
-.explore-blog-btn {
-    text-align: center;
-    margin-top: 30px;
+
+
+.start-campaign-btn{
+    border-color:grey;
 }
+
+
+    .start-campaign-btn:hover {
+        background-color: #c1c1c1;
+    }
+
+    .explore-blog-btn {
+        text-align: center;
+        margin-top: 30px;
+    }
 
     .explore-blog-btn .btn {
         background-color: #ff4d4d;
